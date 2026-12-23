@@ -1,0 +1,421 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{prop}[theorem]{Proposition}\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\eps}{\varepsilon}\newcommand{\Top}{\mathrm{Top}}\newcommand{\Btm}{\mathrm{Btm}}\newcommand{\Low}{\mathrm{Low}}
+\newcommand{\Aut}{\mathrm{Aut}}\newcommand{\dist}{\mathrm{dist}}\newcommand{\ZZ}{\mathbb Z}\newcommand{\vth}{\vartheta}\newcommand{\Om}{\Omega}
+\newcommand{\lab}{\mathrm{lab}}\newcommand{\nat}{\mathrm{nat}}\newcommand{\unl}{\mathrm{unl}}\newcommand{\cC}{\mathcal C}\newcommand{\cX}{\mathcal X}\newcommand{\cR}{\mathcal R}
+\newcommand{\lp}{\ell_p}\newcommand{\lk}{\ell_k}\newcommand{\bh}{\hat\beta}
+\emergencystretch=1.5em
+\title{The path sum over all causal sets with the smeared action}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, 23 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the sum of $e^{iS}$ over \emph{all} causal sets with $n$ elements, where $S$ is the Benincasa--Dowker--Glaser action in four dimensions smeared over an intermediate length $\lk\ge\ell$, and $\ell$ is the discreteness length. Put $\eps=(\ell/\lk)^4$. For fixed $\eps$ the sum is at most $2^{-cn^2}$ times the number of causal sets, for large $n$, except when the phase per link, $\frac4{\sqrt6}(\ell/\lp)^2\eps^{3/2}$, is a multiple of $2\pi$. At these exceptional couplings there is no suppression: the modulus of the sum, divided by the number of causal sets, tends to $1$. The bound holds for labelled orders, naturally labelled orders and isomorphism classes; the statement on the exceptional couplings is proved for the first and the last of these.
+If the smearing length grows with $n$, the suppression becomes weaker. For $(\ell^2L)^{1/3}\ll\lk\ll L/(\ln n)^{1/4}$, with $L=n^{1/4}\ell$, the sum is asymptotically equal, up to a common phase, to an explicit sum over three-layer orders, at every fixed ratio $\ell/\lp$, and it is smaller than the number of causal sets only by a factor $e^{-o(n)}$. For $\ell^{1/3}L^{2/3}\ll\lk\ll L/(\ln n)^{1/4}$ the ratio tends to $1$, so there is no suppression. The length $(\ell^2L)^{1/3}$ is also the one that follows from a rough estimate by Sorkin of the smearing needed to keep the fluctuations of the discrete d'Alembertian small at single elements; that estimate is a heuristic.
+
+The sum is compared with the \emph{number} of causal sets. The results do not show that causal sets that look like a spacetime dominate. The number $n_0$ from which on the bounds hold is not explicit. The proofs are by hand and are given here in full. They use two earlier papers of the author and the container theorem of Saxton and Thomason. The paper has not been peer reviewed.
+\end{abstract}
+
+\section{Introduction}\label{intro}
+\subsection*{The question}
+In causal set theory a spacetime is replaced by a finite partial order, a \emph{causal set}, and quantum gravity by a sum over all of them,
+\[Z=\sum_Ce^{iS(C)/\hbar}.\]
+The elements are the points of spacetime, and $x<y$ means that $x$ is in the past of $y$. Nearly all partial orders do not look like a spacetime. Dhar \cite{Dhar} studied the entropy of partially ordered sets, and Kleitman and Rothschild \cite{KR} proved that almost all partial orders with $n$ elements have three layers, with about $\frac n4$, $\frac n2$ and $\frac n4$ elements. There are $2^{n^2/4+o(n^2)}$ of them. So the first question about the sum is whether the phases remove these layered orders.
+
+The usual action is that of Benincasa, Dowker and Glaser \cite{BD,DG}. In four dimensions it is
+\begin{equation}\label{BDG}\frac1\hbar S(C)=\frac4{\sqrt6}\Bigl(\frac\ell\lp\Bigr)^2\bigl(n-N_0+9N_1-16N_2+8N_3\bigr),\end{equation}
+where $N_j$ is the number of pairs $x<y$ with exactly $j$ elements strictly between them, $\ell$ is the discreteness length and $\lp^2=8\pi G\hbar$. The pairs counted by $N_0$ are the \emph{links}. For causal sets that are sprinkled at random into a spacetime, the mean of this action is expected to approach the Einstein--Hilbert action as $\ell\to0$, up to boundary terms, but its fluctuations are large. Therefore one often uses the \emph{smeared} action. It goes back to an idea of Sorkin \cite{Sor} for the d'Alembertian and has a second length $\lk\ge\ell$. With $\eps=(\ell/\lk)^4$ it is
+\begin{equation}\label{smeared}\frac1\hbar S_\eps(C)=\frac4{\sqrt6}\Bigl(\frac\ell\lp\Bigr)^2\Bigl[\eps^{1/2}n-\eps^{3/2}\sum_{x<y}f\bigl(n(x,y),\eps\bigr)\Bigr],\end{equation}
+where $n(x,y)$ is the number of elements strictly between $x$ and $y$, and
+\begin{equation}\label{f4}f(m,\eps)=(1-\eps)^m\Bigl[1-\frac{9\eps m}{1-\eps}+\frac{8\eps^2m(m-1)}{(1-\eps)^2}-\frac{4\eps^3m(m-1)(m-2)}{3(1-\eps)^3}\Bigr].\end{equation}
+For $\eps=1$ this is (\ref{BDG}) (as a limit; see (\ref{fd}) for a form without denominators). For $\eps<1$ intervals of all sizes contribute, with weights that become small when $\eps m$ is large.
+
+The smeared action is used in simulations. The simulations of Surya \cite{Sur} for two-dimensional orders use it, with real weights in place of the phases. Dowker, Liu and Lloyd-Jones \cite{DLL} study the mean of the action over sprinklings into regions of Minkowski space with a timelike boundary. All their simulations use the smeared action, with $\eps=0.1$. They explain why: at fixed $\lk$ the fluctuations around the mean go to zero as $\ell\to0$, and the mean converges to that of the action (\ref{BDG}) with $\lk$ in place of $\ell$. They also write that it is ``an open question whether the smeared version of the action should be used in the path integral instead of the BDG action''. So it is natural to ask:
+
+\begin{quote}\emph{Do the phases of the smeared action suppress the sum over all causal sets, and what happens when the smearing length grows with the size of the causal set?}\end{quote}
+
+\subsection*{What was known}
+For the action (\ref{BDG}) and for the link action $N_0$ there are results on parts of the sum. Loomis and Carlip \cite{LC} treated the orders with two layers. Mathur, Singh and Surya \cite{MSS} treated the typical three-layer orders and other layered orders with the link action. Carlip, Carlip and Surya \cite{CCS1,CCS2} showed that for typical layered orders the full action reduces to the link action to leading order; see also the review \cite{Car}. These papers find that typical layered orders are strongly suppressed in a range of larger couplings.
+On the smeared action, \cite[last section]{CCS2} contains a remark of three sentences: for typical layered orders the pairs that are not links ``still do not contribute significantly to the nonlocal action, which therefore again reduces to the link action''. There is no bound on the errors there and no statement on a sum. The paper \cite{DLL} is about the mean of the action over sprinklings, not about the sum over causal sets.
+
+On the sum over \emph{all} orders there are three earlier papers of the author. Two of them are used here. In \cite{P} it is proved that for actions with constant coefficients from some interval size on, in particular for (\ref{BDG}), the sum is at most $2^{-cn^2}$ times the number of orders, if the phase per link is not a multiple of $2\pi$. In \cite{N} it is proved that close to the multiples of $2\pi$ the sum is equal to an explicit sum over three-layer orders, up to an exponentially small relative error. Both papers say that they do not cover the smeared action. The third paper \cite{L} is not used here. It gives lower bounds, and it treats the smeared action too: for $d=4$, fixed $\eps\le\frac18$, fixed $\varphi>0$ and $0<\eta<\frac14$ the sum is, for every large $n$, at least $2^{(1/4-\eta)n^2}$ for all phases per link in $[-\varphi,\varphi]$ outside a set of relative measure at most $0.284\,\varphi/\eta+o(1)$. This set may depend on $n$, so no single coupling is decided there. There is no contradiction to Theorem~\ref{fixed}(a), because the constant $c$ there is much smaller than $\eta$ whenever this bound on the measure is less than $1$. Apart from \cite{L} we know of no earlier result on the sum over all orders with the smeared action, and of none on smearing that grows with $n$ in such a sum or on the exceptional couplings of the smeared action. We searched for such results in December 2026 and looked for them in \cite{LC,CCS1,CCS2,Car,Sur,DLL}. If a reader knows one, we will cite it.
+
+\subsection*{The results in short}
+The \emph{phase per link} is
+\begin{equation}\label{beta}\beta=\frac4{\sqrt6}\Bigl(\frac\ell\lp\Bigr)^2\eps^{3/2},\end{equation}
+since $f(0,\eps)=1$. Let $L=n^{1/4}\ell$; this is the size of the causal set if it is a sprinkling into a region of volume $L^4$. Table~\ref{tab} lists what is proved for a fixed ratio $\ell/\lp>0$ in four dimensions. There $|Z|/|\Om|$ is the modulus of the sum divided by the number of orders, $k_0=\frac4{\sqrt6}(\ell/\lp)^2$, and $\log$ is to base 2.
+
+\begin{table}[ht]\centering\small\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{p{4.6cm}|p{4.9cm}|p{5.2cm}}
+smearing & the same in lengths & $|Z|/|\Om|$ for large $n$\\\hline
+$\eps$ fixed, $\beta\notin2\pi\ZZ$ & $\lk/\ell$ fixed & $\le2^{-cn^2}$, $c=c(\eps,\beta)>0$\\
+$\eps$ fixed, $\beta\in2\pi\ZZ$ & $\lk/\ell$ fixed & $\to1$\\
+$n^{-1/7}\log n\le\eps\to0$ & $\ell\ll\lk\le\ell(L/\ell)^{1/7}(\log n)^{-1/4}$ & $\le3\exp(-k_0^2\eps^3n^2/12800)$\\
+$\eps\to0$, $\eps n^{1/3}$ bounded below & $\ell\ll\lk\le C(\ell^2L)^{1/3}$ & $\le e^{-\eps n/21}$\\
+$84(\ln n)/n\le\eps\ll n^{-1/3}$ & $(\ell^2L)^{1/3}\ll\lk\le L(84\ln n)^{-1/4}$ & $(1+o(1))\,|\cos\frac\beta2|^{n^2/4}=e^{-o(n)}$\\
+$60(\ln n)/n\le\eps\ll n^{-2/3}$ & $\ell^{1/3}L^{2/3}\ll\lk\le L(60\ln n)^{-1/4}$ & $\to1$
+\end{tabular}
+\caption{The proved behaviour for a fixed ratio $\ell/\lp$ in $d=4$, for labelled orders and isomorphism classes. The first and the third line are proved for naturally labelled orders too.}\label{tab}
+\end{table}
+
+In words: at fixed smearing the phases do what they do without smearing. If the smearing length grows, the phase per link becomes small, and the suppression is lost step by step. In the fifth line the sum over all causal sets \emph{is} asymptotically, up to a common phase, the sum over three-layer orders. The exceptional couplings of the second line are $\ell/\lp=(\sqrt6\,\pi k/2)^{1/2}\,\eps^{-3/4}\approx1.96\sqrt k\,\eps^{-3/4}$, $k=1,2,\dots$. So there are none for $\ell<1.96\,\lp$, whatever $\eps$ is.
+
+
+The exact statements are in Section~\ref{results}. What they do not say is collected in Section~\ref{limits}. The most important limit is this: \emph{the sum is compared with the number of causal sets.} A small ratio does not show that causal sets like spacetimes dominate the sum.
+
+\section{Definitions and theorems}\label{results}
+\subsection*{Orders, ensembles, actions}
+A partial order $P$ is an irreflexive transitive relation $<$ on a finite set. Write $U(v)=\{w:w>v\}$, $D(v)=\{w:w<v\}$, $I(x,y)=\{w:x<w<y\}$. Let $\Om_n$ be the set of the partial orders on $[n]=\{1,\dots,n\}$ (labelled orders), $\Om_n^\nat$ the set of those with $x<_Py\Rightarrow x<y$ as integers (naturally labelled orders), and $\Om_n^\unl$ the set of isomorphism classes (causal sets without labels). $\Om$ denotes one of these three ensembles. For a function $\phi:\{0,1,2,\dots\}\to\mathbb R$ and real $b$ put
+\begin{equation}\label{S}S(P)=\sum_{x<_Py}\phi\bigl(|I(x,y)|\bigr),\qquad Z_\Om(b)=\sum_{P\in\Om}e^{ibS(P)}.\end{equation}
+The actions of \cite{P} are the case where $\phi(m)$ is constant for $m\ge K$. We write $\log$ for the logarithm to base 2 and $\ln$ for the natural one.
+
+In dimension $d$ the smeared action is \cite[(16), (17)]{DLL}, \cite[(25), (26), (42)]{DG}
+\[\frac1\hbar S_\eps=-a_d\Bigl(\frac\ell\lp\Bigr)^{d-2}\Bigl[\eps^{2/d}n+\eps^{1+2/d}\,\frac{b_d}{a_d}\sum_{x<y}f_d\bigl(|I(x,y)|,\eps\bigr)\Bigr],\qquad \eps=\Bigl(\frac\ell\lk\Bigr)^d\in(0,1],\]
+\begin{equation}\label{fd}f_d(m,\eps)=\sum_{i=1}^{n_d}C_i\binom m{i-1}\eps^{i-1}(1-\eps)^{m-i+1}\qquad\bigl(\tbinom mj=0\text{ for }j>m\bigr),\end{equation}
+with numbers $a_d,b_d$ (called $\alpha_d$, $\beta_d$ there), $\lp^{d-2}=8\pi G\hbar$ and $C_1=1$. For $d=4$ we have $-a_4=b_4=\frac4{\sqrt6}$ and $(C_i)=(1,-9,16,-8)$, and this is (\ref{smeared}), (\ref{f4}). For $d=2$ we have $-a_2=2$, $b_2=4$, $(C_i)=(1,-2,1)$. (The number $|I(x,y)|$ counts the elements strictly between $x$ and $y$. In \cite{DG} a mistake of the index in an earlier paper is noted.)
+The formula has a simple meaning. Keep each element of $P$ with probability $\eps$, independently. A pair $x<y$ with $m$ elements between survives with probability $\eps^2$, and then the number of surviving elements between them is binomial. So $\eps n-\eps^2\sum_{x<y}f_4(|I(x,y)|,\eps)$ is the mean of $n-N_0+9N_1-16N_2+8N_3$ over the random suborders.
+
+The term with $n$ only is a constant phase, and we leave it out. So the smeared action in $d=4$ is (\ref{S}) with $b=1$ and
+\begin{equation}\label{phi}\phi(m)=-\frac4{\sqrt6}\Bigl(\frac\ell\lp\Bigr)^2\eps^{3/2}f(m,\eps),\qquad\beta=|\phi(0)| .\end{equation}
+
+\subsection*{Theorems for the smeared action in four dimensions}
+\begin{theorem}[fixed smearing]\label{fixed} Let $d=4$, $0<\eps\le1$, $\ell/\lp>0$, and let $\beta$ be the phase per link \textup{(\ref{beta})}.
+
+\textup{(a)} Suppose $\beta\notin2\pi\ZZ$. Then there are $c>0$ and $n_0$, depending on $\eps$ and $\beta$ only, such that for each of the three ensembles and all $n\ge n_0$
+\[\Bigl|\sum_{P\in\Om}e^{iS_\eps(P)/\hbar}\Bigr|\le2^{-cn^2}\,|\Om| .\]
+One can take $c=\min\bigl\{8\cdot10^{-30}K^{-2},\ \frac1{1700}\log\frac1\vth\bigr\}$ with
+\[\vth=\max\bigl\{|\cos\tfrac\beta2|,\,1-\tfrac\eps4\bigr\}<1,\qquad K=\max\Bigl\{1,\Bigl\lceil\frac2\eps\ln\frac{117600\,\beta}{\ln(1/\vth)}\Bigr\rceil\Bigr\}.\]
+
+\textup{(b)} Suppose $\beta\in2\pi\ZZ$. Then for labelled orders and for isomorphism classes
+\[\Bigl|\sum_{P\in\Om}e^{iS_\eps(P)/\hbar}\Bigr|\Big/|\Om|\longrightarrow1\qquad(n\to\infty).\]
+\end{theorem}
+So for labelled orders and for isomorphism classes the set of exceptional couplings is known exactly: it is the set where the phase per link is a multiple of $2\pi$. No other coupling is exceptional, and none of these can be removed. For naturally labelled orders we prove only one direction, the bound (a).
+
+\begin{theorem}[smearing that grows with $n$]\label{grow} Let $d=4$, fix $\ell/\lp>0$, put $k_0=\frac4{\sqrt6}(\ell/\lp)^2$, and let $\eps_n\in(0,1]$, $\eps_n\to0$, $\beta_n=k_0\eps_n^{3/2}$. Let $Z_n$ be the sum of $e^{ibS}$ with $b=1$ and \textup{(\ref{phi})}, over $\Om=\Om_n$ or $\Om=\Om_n^\unl$.
+\begin{itemize}\itemsep0pt
+\item[\textup{(a)}] If $\eps_nn^{2/3}\to\infty$, then $|Z_n|/|\Om|\to0$. If $\eps_nn^{2/3}\to s\in(0,\infty)$, then $|Z_n|/|\Om|\to e^{-k_0^2s^3/32}$. If $\eps_nn^{2/3}\to0$ and $\eps_n\ge60(\ln n)/n$, then $|Z_n|/|\Om|\to1$.
+\item[\textup{(b)}] If $\eps_nn^{1/3}\to0$ and $\eps_n\ge84(\ln n)/n$, then the sum over all orders is asymptotically the three-layer sum: with
+\begin{equation}\label{T}T_n(z)=\sum_{m=0}^n\binom nm2^{n-m}(1+z)^{m(n-m)}\end{equation}
+we have $Z_n=(1+o(1))\,T_n(e^{-i\beta_n})$ for labelled orders and $n!\,Z_n=(1+o(1))\,T_n(e^{-i\beta_n})$ for isomorphism classes, and
+\[|Z_n|=(1+o(1))\,\bigl|\cos\tfrac{\beta_n}2\bigr|^{n^2/4}\,|\Om|=e^{-o(n)}\,|\Om| .\]
+The relative error in the first two equations is $O\bigl(2^{-cn}+n^2e^{-\eps_nn/28}\bigr)$ with an absolute $c>0$.
+\item[\textup{(c)}] If $\eps_n\ge n^{-1/7}\log n$, then for large $n$
+\[|Z_\Om|\le3\exp\Bigl(-\frac{k_0^2\,\eps_n^3\,n^2}{12800}\Bigr)|\Om| ,\]
+and this holds for naturally labelled orders too.
+\item[\textup{(d)}] If $\eps_nn^{1/3}$ is bounded below by a positive constant, then $|Z_n|\le e^{-\eps_nn/21}|\Om|$ for large $n$.
+\end{itemize}\end{theorem}
+$T_n(z)$ is the sum over three-layer orders with the weight $z$ for each link between neighbouring layers: choose the $m$ elements of the middle layer, put each other element into the lower or the upper layer, and choose any set of links between the middle layer and the two other ones.
+In (d) the bound is weaker than the size $\exp(-ck_0^2\eps_n^3n^2)$ that one expects from (b) and (c). In the range between $n^{-1/3}$ and $n^{-1/7}\log n$ nothing better is proved.
+
+Theorem~\ref{grow} is about a fixed ratio $\ell/\lp$. The theorems below allow every dependence of $\ell/\lp$ on $n$. We state one more case, because it is the limit in \cite[(18)]{DLL}.
+
+\begin{cor}[$\ell\to0$ at fixed $\lk$]\label{cont} Let $d=4$, fix the lengths $\lp$, $\lk$ and $L\ge\lk$, let $\ell\to0$ and $n=(L/\ell)^4$, so that $\eps=(\ell/\lk)^4\to0$. Then for labelled orders and for isomorphism classes
+\[\limsup_{\ell\to0}\Bigl|\frac{|Z_\Om|}{|\Om|}-1\Bigr|\le241\,\frac{L^8}{\lp^2\lk^6}\,e^{-(L/\lk)^4/20}.\]\end{cor}
+The right side is small as soon as $L$ is larger than $\lk$ by a moderate factor. For example, for $L=10^{60}\lp$ and $L=10\,\lk$ it is less than $e^{-200}$. So in this limit, for such $L$, the phases of the smeared action do not suppress the sum. If $L$ is close to $\lk$, the corollary says nothing. Note that $\ell$ is much smaller than $\lp$ in this limit.
+
+\subsection*{A general theorem}
+The smeared action enters the proof only through the fact that $\phi(m)$ is a superposition of powers $w^m$ with $|w|<1$. For $0\le r<1$ let
+\[Q_r=[0,1]\cup\{w\in\mathbb C:|w|\le r\}.\]
+This set contains $0$ and $1$ and is closed under multiplication. We say that $\phi$ has \emph{tail} $(K,r,V)$, where $K\ge1$ is an integer and $V\ge0$, if there are a real number $c_\infty$ and a complex measure $\nu$ on $Q_r$ of total variation $|\nu|\le V$ such that
+\begin{equation}\label{tail}\phi(m)=c_\infty+\int_{Q_r}w^{m-K}\,d\nu(w)\qquad\text{for all }m\ge K\end{equation}
+(with $0^0=1$). The values $\phi(0),\dots,\phi(K-1)$ are arbitrary.
+
+\begin{theorem}[general action]\label{general} For every $K\ge1$ there is $n_0(K)$ such that for all $n\ge n_0(K)$, all real $b$, all $\phi$ with tail $(K,r,V)$, $0\le r<1$, $V\ge0$, and each of the three ensembles
+\[|Z_\Om(b)|\le\Bigl(2^{-9\cdot10^{-30}n^2/K^2}+2\,\vth^{\,n^2/800}\,e^{|b|Vn^2/2}\Bigr)|\Om|,\qquad\vth=\max\Bigl\{\bigl|\cos\tfrac{b\phi(0)}2\bigr|,\frac{1+r}2\Bigr\}.\]
+Moreover there is an absolute $n_1$ such that this holds for all $n\ge n_1$ and all $1\le K\le n^{1/7}$.
+\end{theorem}
+For $V=0$ this is, up to the term $\frac{1+r}2$, the theorem of \cite{P}. The theorem is useful if $|b|V$ is small against $\ln(1/\vth)$. For a fixed $\phi$ with a decaying tail this can be achieved by a large $K$:
+
+\begin{cor}[other actions]\label{other} Let $\phi$ be fixed. Suppose that $|\phi(m)-c_\infty|\le Cq^m$ for all $m$, with some $q<1$, or that $\phi(m)=c_\infty+Cm^{-s}$ for all $m\ge m_0$, with some $s>0$. If $b\phi(0)\notin2\pi\ZZ$, then there is $c>0$ with $|Z_\Om(b)|\le2^{-cn^2}|\Om|$ for large $n$ and each of the three ensembles.\end{cor}
+This includes the smeared actions in every dimension $d\ge2$, for fixed $\eps$ and couplings; the phase per link is then $|b_d|(\ell/\lp)^{d-2}\eps^{1+2/d}$. In $d=2$ it is $4\eps^2\le4<2\pi$. So in $d=2$, with the normalisation of \cite{DG,DLL}, there is no exceptional value of $\eps\in(0,1]$.
+
+\begin{cor}[the hypothesis in \cite{P} is sharp]\label{sharp} Let $\phi(m)=0$ for all $m\ge K$, and $b\phi(0)\in2\pi\ZZ$. Then $|Z_\Om(b)|/|\Om|\to1$ for labelled orders and for isomorphism classes.\end{cor}
+For the action (\ref{BDG}) itself this is trivial: its coefficients are integers, so all phases are equal to $1$ up to a common factor. In the corollary it matters that the constant value of $\phi$ for large $m$ is $0$, as in (\ref{BDG}). With another constant the pairs between the lowest and the highest layer have phases too, and the ratio need not tend to $1$.
+
+\subsection*{The comparison with the three-layer sum}
+\begin{theorem}\label{compare} Let $\phi(m)=\int_{|w|\le r}w^m\,d\nu(w)$ for all $m\ge0$, with $|\nu|\le V$ and $\gamma=1-r\in(0,1]$. Let $z=e^{ib\phi(0)}$. Let $Z_n(b)$ be the sum $Z_{\Om_n}(b)$ over labelled orders, or $n!$ times the sum over isomorphism classes. There are absolute constants $C,c,c_1>0$ and $n_2$ such that for $n\ge n_2$:
+\begin{itemize}\itemsep0pt
+\item[\textup{(a)}] for every real $b$ \quad$|Z_n(b)-T_n(z)|\le\bigl(C2^{-cn}+|b|Vn^2e^{-\gamma n/10}\bigr)|\Om_n|$;
+\item[\textup{(b)}] if $|b|V\le\gamma/24$, $|b\phi(0)|\le c_1n^{-1/2}$ and $\gamma n\ge42\ln n$, then
+\[|Z_n(b)-T_n(z)|\le C\bigl(2^{-cn}+n^2e^{-\gamma n/14}\bigr)|T_n(z)| .\]
+\end{itemize}\end{theorem}
+For the smeared action in $d=4$ we have $\gamma=\eps/2$ and $|b|V=147\beta$ (Lemma~\ref{moments}). So (a) has the error $C2^{-cn}+147\beta n^2e^{-\eps n/20}$, and (b) holds if $\beta\le\eps/7056$, $\beta\le c_1n^{-1/2}$ and $\eps n\ge84\ln n$, with the error $C(2^{-cn}+n^2e^{-\eps n/28})$.
+
+\section{Idea of the proofs}\label{idea}
+\emph{Why smearing is a problem.} In a typical order there are a middle and an upper layer such that the links between them are almost free bits. In \cite{P} such a link can be switched on or off without changing anything else in the action, because every longer interval that contains it has at least $K$ elements and the coefficients are constant from $K$ on. So each bit gives a factor $|1+e^{ib\phi(0)}|<2$, and there are of the order of $n^2$ bits. With the smeared action a switched link $(x,y)$ also changes $\phi(|I(u,v)|)$ for the pairs $(u,v)$ whose interval contains it. This change is small, but it is not enough that it is exponentially small in $n$. An error $e^{-cn}$ for each order, added up with absolute values, gives only $|Z|\le e^{-cn}|\Om|$ and not $2^{-cn^2}|\Om|$.
+
+\emph{What works.} $\phi(m)$ is a superposition of powers $w^m$ with $|w|<1$. If the size of the interval is $\kappa+\sum_{i\in B}\sigma_i$ with bits $\sigma_i\in\{0,1\}$, then $w^{\kappa+\sum\sigma_i}$ is a \emph{product} over the bits. Expand the exponential of the disturbance. Every term is again a product over the bits, and each bit still gives a factor $|1+zw|<2$. So the disturbance only costs a factor $\exp(\text{total mass})$. There are at most $n^2/2$ pairs, and a disturbed interval has at least $K$ elements in any case, so the mass per pair is $O((1-\frac\eps2)^K)$. For a large constant $K$ this is small against the gain per bit. Hence the count of free links in \cite{P}, which has nothing to do with the action, can be used without any change.
+
+\emph{Exceptional couplings and growing smearing.} Almost all orders are three-layer orders in which each pair from the lowest and the highest layer has about $\frac n8$ elements between it. There the smeared weight is tiny, and only the links count. The total weight of these three-layer orders is $T_n(z)$. This gives (a) of Theorem~\ref{compare} directly. For (b) one must compare with $|T_n(z)|$, which may be much smaller than $|\Om_n|$, and absolute values are not allowed. We use an expansion over sets of pairs of the two outer layers, organised by maximal matchings (Proposition~\ref{matching}).
+
+\section{Results that are quoted}\label{quoted}
+Everything that is used without proof is listed here. [P] is the paper \cite{P} in version 2.0, [N] is the paper \cite{N} in version 2.4. Theorem 1 of [P] is proved in Lean~4. Theorem 2 of [N] and, with the error $2^{-n/1800}$, the statement (\ref{Q5}) below are proved in Lean~4 too. We quote the intermediate statements of [P] from the text of that paper.
+
+\subsection*{The switching lemma and the count of [P]}
+Fix $K\ge1$ and $s\ge0$. For a partial order $P$ on $[n]$ let
+\[\Top=\{v:|U(v)|\le s\},\qquad\Low=[n]\setminus\Top,\qquad\Btm=\{v:|D(v)|\le s\}.\]
+A \emph{split rule} is a function which assigns to the triple $(\Top,P|_{\Top},P|_{\Low})$ two sets $E_1\subset\Low$, $E_2\subset\Top$. Put $E_0=[n]\setminus(E_1\cup E_2)$. Let $T(P)$ be the set of pairs $(x,y)\in E_1\times E_2$ such that
+\begin{itemize}\itemsep0pt
+\item[(b1)] for every $u<x$ at least $K$ elements $w\in E_0$ satisfy $u<w<y$;
+\item[(b2)] for every $v>y$ at least $K$ elements $w\in E_0$ satisfy $x<w<v$;
+\item[(d)] there is no $w$ with $x<w<y$;
+\item[(e)] $|D(y)\cap E_0|>s$;\qquad(f)\ $|U(x)\cap E_0|>s$.
+\end{itemize}
+
+\noindent\textbf{(Q1)} [P, Lemma 2]. \emph{Let $F\subset T(P)$ and let $P'=P\,\triangle\,F$ (the relation $x<y$ is reversed for every $(x,y)\in F$: removed if present, added if absent). Then $P'$ is a partial order, and $\Top,\Btm,P|_{\Top},P|_{\Low}$ and $T$ are the same for $P$ and $P'$.}
+
+The proof in [P] does not use the action. (Lemma 2 of [P] has a further statement on the action, for the actions treated there. We replace it by Lemma~\ref{tailswitch}.)
+
+\medskip\noindent\textbf{(Q2)} [P, Proposition 10 and (5)]. Let $\gamma_K=1/(3.2\cdot10^{13}K)$ and $\delta_K=\gamma_K^2/20$, so that $\delta_K/5>9.7\cdot10^{-30}K^{-2}$. For $P\in\Om_n$ let $\sigma_P$ be the identity if $P\in\Om_n^\nat$, and otherwise some fixed linear extension. \emph{For $s=18\gamma_Kn$ and the split rule of \textup{[P, Section 4]} there is, for all $n$ that are large in terms of $K$, a set $\cX_n\subset\Om_n$ with $|\cX_n|\le2^{1+(1/4-\delta_K/5)n^2}$ such that for every $P\in\Om_n\setminus\cX_n$ with $|\Top|\ge|\Btm|$ at least $n^2/700$ pairs $(x,y)\in T(P)$ satisfy $x<_{\sigma_P}y$.}
+
+\medskip\noindent\textbf{(Q3)} [P, Section 7]. For a permutation $\pi$ of $[n]$ let $\cC_\pi=\{P\in\Om_n:\pi\in\Aut P\}$. \emph{If $n$ is large in terms of $K$ and $\pi$ moves more than $10^{-4}n$ points, then $|\cC_\pi|\le2^{2+(1/4-\delta_K/5)n^2}$.}
+
+\medskip\noindent We also use $|\Om_n|\ge|\Om_n^\nat|\ge2^{\lfloor n^2/4\rfloor}$ and $|\Om_n^\unl|\ge|\Om_n|/n!$, and that the class of $P$ has $n!/|\Aut P|$ members in $\Om_n$, so that for a function $F$ of isomorphism classes
+\begin{equation}\label{burn}n!\sum_{[P]\in\Om_n^\unl}F(P)=\sum_{P\in\Om_n}|\Aut P|\,F(P)=\sum_\pi\sum_{P\in\cC_\pi}F(P).\end{equation}
+
+\subsection*{The number of orders, from [N]}
+\noindent\textbf{(Q4)} [N, Theorem 2, at $z=w_j=1$]. \emph{There is an absolute $c>0$ such that for large $n$}
+\begin{equation}\label{Q4}\bigl||\Om_n|-T_n(1)\bigr|\le2^{-cn}\,T_n(1).\end{equation}
+\noindent\textbf{(Q5)} [N, Theorem 3, at $z=w_j=1$]. By (\ref{burn}) this is the statement: \emph{for large $n$}
+\begin{equation}\label{Q5}\sum_{P\in\Om_n}\bigl(|\Aut P|-1\bigr)\le2^{-0.36n}\,T_n(1).\end{equation}
+(\ref{Q4}) is the theorem of Kleitman and Rothschild \cite{KR} with another error term. With their theorem alone, that is with an error $O(\frac1n)$, one still gets part (a) of Theorem~\ref{compare} and the limit law (Corollary~\ref{law}) for labelled orders, with $O(\frac1n)$ in place of $C2^{-cn}$. It does not give (\ref{Q5}), and it is not enough for part (b), because there $|T_n(z)|$ may be smaller than $|\Om_n|$ by an exponential factor.
+
+\subsection*{Containers}
+\noindent\textbf{(Q6)} [Saxton and Thomason, \cite[Corollary 3.6]{ST}, for 3-uniform hypergraphs, in the part that we need]. \emph{Let $G$ be a $3$-uniform hypergraph with $N$ vertices and let $0<\eta,\tau<\frac12$ satisfy $\delta(G,\tau)\le\eta/72$. Then there is a collection of vertex sets such that every independent set of $G$ is contained in one of them, each of them contains at most $\eta\,e(G)$ edges, and the logarithm of their number is at most $c\log(1/\eta)\,N\tau\log(1/\tau)$, with an absolute $c$.} Here $\delta(G,\tau)=4\delta_2+2\delta_3$ is the co-degree function \cite[Definition 3.2]{ST}: $\delta_j\,\tau^{j-1}N\bar d=\sum_vd^{(j)}(v)$, where $\bar d$ is the average degree and $d^{(j)}(v)$ is the largest number of edges that contain a given set of $j$ vertices, one of them $v$.
+
+\section{Sums over cubes}\label{cubes}
+\begin{lemma}[$f_d$ is a superposition of powers]\label{moments} Put $r=1-\frac\eps2$ and $M_d=\sum_i|C_i|2^{i-1}$; so $M_4=147$ and $M_2=9$. There is a complex measure $\nu_0$ on $\{|w|\le r\}$ with $|\nu_0|\le M_d$ and
+\[f_d(m,\eps)=\int w^m\,d\nu_0(w)\qquad\text{for all }m\ge0 .\]
+In particular $|f_d(m,\eps)|\le M_d(1-\frac\eps2)^m$.\end{lemma}
+\begin{proof} $\binom mj(1-\eps)^{m-j}$ is the coefficient of $x^j$ in $(1-\eps+x)^m$. Integrate over the circle $x=\frac\eps2e^{it}$:
+\[\binom mj\eps^j(1-\eps)^{m-j}=2^j\,\frac1{2\pi}\int_0^{2\pi}\bigl(1-\eps+\tfrac\eps2e^{it}\bigr)^me^{-ijt}\,dt ,\qquad\bigl|1-\eps+\tfrac\eps2e^{it}\bigr|\le1-\tfrac\eps2 .\]
+Multiply by $C_{j+1}$ and add up over $j=0,\dots,n_d-1$. The mass is at most $\sum_j|C_{j+1}|2^j=M_d$.\end{proof}
+So for every $K\ge1$ the smeared action in $d=4$ has the tail $(K,r,V_K)$ with $r=1-\frac\eps2$, $c_\infty=0$ and
+\begin{equation}\label{VK}|b|V_K=147\,\beta\,\bigl(1-\tfrac\eps2\bigr)^K ,\end{equation}
+where $\beta=|b\phi(0)|$: write $w^m=w^{m-K}w^K$ and use $|w^K|\le r^K$.
+
+\begin{lemma}[cube lemma]\label{cube} Let $I$ be a finite set, $|z|=1$, $0\le r<1$, $\vth=\max\{\frac12|1+z|,\frac12(1+r)\}$. Let $\mathcal L$ be a finite list of triples $(\kappa_a,B_a,\nu_a)$, where $\kappa_a\ge0$ is an integer, $B_a\subset I$, and $\nu_a$ is a complex measure on $Q_r$ with $|\nu_a|\le v$. Then
+\[\Bigl|\sum_{\sigma\in\{0,1\}^I}z^{|\sigma|}\prod_{a\in\mathcal L}\exp\Bigl(\int_{Q_r}w^{\kappa_a+\sum_{i\in B_a}\sigma_i}\,d\nu_a(w)\Bigr)\Bigr|\le(2\vth)^{|I|}\,e^{v|\mathcal L|},\qquad|\sigma|=\sum_i\sigma_i .\]\end{lemma}
+\begin{proof} Say that $G:\{0,1\}^I\to\mathbb C$ has \emph{size at most} $M$ if
+\[\Bigl|\sum_\sigma G(\sigma)\prod_{i\in I}(z\xi_i)^{\sigma_i}\Bigr|\le M\,(2\vth)^{|I|}\qquad\text{for \emph{all} }\xi\in Q_r^I .\]
+(1) The constant $G=1$ has size at most $1$. The sum is $\prod_i(1+z\xi_i)$. If $|\xi|\le r$, then $|1+z\xi|\le1+r$. If $\xi\in[0,1]$, then $|1+z\xi|$ is a convex function of $\xi$, so it is at most $\max\{1,|1+z|\}$. Both numbers are at most $2\vth$.
+
+(2) If $G$ has size at most $M$ and $H(\sigma)=\int w^{\kappa+\sum_B\sigma_i}d\nu(w)$ with $|\nu|\le v$, then $HG$ has size at most $vM$. Exchange the sum and the integral. For fixed $w$ the factor is $w^\kappa\prod_{i\in B}w^{\sigma_i}$. Here $|w^\kappa|\le1$, and the product replaces $\xi_i$ by $\xi_iw$ for $i\in B$. This number is again in $Q_r$.
+
+(3) By (2), $H^kG/k!$ has size at most $v^kM/k!$. The sum over $\sigma$ is finite, so we may add up over $k$: $e^HG$ has size at most $e^vM$.
+
+Start with (1), apply (3) once for each member of the list, and put $\xi_i=1$.\end{proof}
+
+\begin{lemma}[switching with a tail]\label{tailswitch} Let $\phi$ have tail $(K,r,V)$, let $b$ be real and $\vth$ as in Theorem~\ref{general}. In the situation of \textup{(Q1)} let $T'\subset T(P)$. For $\sigma\in\{0,1\}^{T'}$ let $P_\sigma$ be the order that agrees with $P$ outside $T'$ and in which $(x,y)\in T'$ is a relation if and only if $\sigma_{xy}=1$. Then
+\[\Bigl|\sum_\sigma e^{ibS(P_\sigma)}\Bigr|\le(2\vth)^{|T'|}\,e^{|b|Vn^2/2}.\]\end{lemma}
+\begin{proof} By (Q1) all $P_\sigma$ are partial orders with the same $T$. So (d) holds for each pair of $T'$ in each $P_\sigma$: whenever such a pair is a relation, its interval is empty. These pairs contribute $\phi(0)|\sigma|$ to $S(P_\sigma)$.
+
+Let $(u,v)\notin T'$. Then $u<v$ holds in all $P_\sigma$ or in none. Suppose it holds, and let $w$ be another element. We use that $E_0,E_1,E_2$ are disjoint, that the lower ends of the pairs of $T'$ are in $E_1$ and the upper ends in $E_2$.
+\begin{itemize}\itemsep0pt
+\item[(i)] If $(u,w)\in T'$, then $w\in E_2$. So $(w,v)\notin T'$, and $w<v$ holds in all $P_\sigma$ or in none.
+\item[(ii)] If $(w,v)\in T'$, then $w\in E_1$. So $(u,w)\notin T'$, and $u<w$ holds in all $P_\sigma$ or in none.
+\item[(iii)] If neither pair is in $T'$, then ``$u<w<v$'' does not depend on $\sigma$.
+\end{itemize}
+Therefore in $P_\sigma$
+\begin{equation}\label{size}|I(u,v)|=\kappa+\sum_{i\in B}\sigma_i,\qquad B=\{(u,w)\in T':w<v\}\cup\{(w,v)\in T':u<w\},\end{equation}
+where $\kappa$ is the number of the $w$ of type (iii) with $u<w<v$. Different $w$ give different bits, so each bit occurs once. This is also true if $u\in E_1$ and $v\in E_2$, when both kinds of bits can occur.
+
+If $B$ is empty, the pair contributes a constant, which may be any value of $\phi$. If $B$ contains $(u,w)$ with $w<v$, then (b2) for the pair $(u,w)$ gives $K$ elements of $E_0$ between $u$ and $v$. Elements of $E_0$ are in no pair of $T'$, so they are of type (iii). If $B$ contains $(w,v)$ with $u<w$, then (b1) for the pair $(w,v)$ gives the same. So $\kappa\ge K$ whenever $B$ is not empty, and then by (\ref{tail}) the pair contributes to $ibS$
+\[ibc_\infty+ib\int_{Q_r}w^{(\kappa-K)+\sum_{i\in B}\sigma_i}\,d\nu(w).\]
+There are at most $\frac{n^2}2$ pairs $u<v$. Constants have modulus $1$ in the exponential. Apply Lemma~\ref{cube} with $z=e^{ib\phi(0)}$ and $v=|b|V$; here $\frac12|1+z|=|\cos\frac{b\phi(0)}2|$.\end{proof}
+
+\section{Proof of Theorem \ref{general} for fixed $K$, and of Theorem \ref{fixed}(a)}\label{genproof}
+\emph{A bound for closed classes.} Let $\cC\subset\Om_n$ and $\mathcal A\subset[n]\times[n]$ be such that $P\in\cC$ and $F\subset T_{\mathcal A}(P):=T(P)\cap\mathcal A$ imply $P\triangle F\in\cC$. Let $\iota:\cC\to\cC$ be a bijection that keeps $S$ and exchanges $|\Top|$ and $|\Btm|$. Let $t_0\ge0$. Then
+\begin{equation}\label{class}\Bigl|\sum_{P\in\cC}e^{ibS(P)}\Bigr|\le2\,\#\bigl\{P\in\cC:|\Top|\ge|\Btm|,\ |T_{\mathcal A}(P)|<t_0\bigr\}+2\,\vth^{\,t_0}\,e^{|b|Vn^2/2}\,|\cC| .\end{equation}
+\emph{Proof.} Let $\cC_1=\{P\in\cC:|\Top|\ge|\Btm|\}$ and $\cC_2=\{P\in\cC:|\Top|>|\Btm|\}\subset\cC_1$. By $\iota$ the sum over $\cC\setminus\cC_1$ equals the sum over $\cC_2$. By (Q1) both $\cC_1$ and $\cC_2$ are closed under switching of subsets of $T_{\mathcal A}$, and $T_{\mathcal A}$ is constant under it. So each of them is a disjoint union of cubes $\{P\triangle F:F\subset T_{\mathcal A}(P)\}$. For the cubes of dimension less than $t_0$ use the number of their elements. A cube of dimension $t\ge t_0$ has $2^t$ elements, and by Lemma~\ref{tailswitch} with $T'=T_{\mathcal A}$ its sum is at most $2^t\vth^te^{|b|Vn^2/2}\le2^t\vth^{t_0}e^{|b|Vn^2/2}$, because $\vth\le1$. (The factor $2$ in the last term is not needed.)
+
+\medskip Now let $s$, the split rule and $\cX_n$ be as in (Q2). In each case below the first term of (\ref{class}) is at most $2|\cX_n|$.
+
+\emph{Labelled orders.} $\cC=\Om_n$, $\mathcal A=[n]^2$, $\iota(P)=P^{\rm op}$ (the reversed order; the interval of a pair has the same size), $t_0=n^2/700$.
+
+\emph{Naturally labelled orders.} $\cC=\Om_n^\nat$, $\mathcal A=\{(i,j):i<j\}$, and $\iota(P)$ is the order with $i<_{\iota P}j$ if and only if $n+1-j<_Pn+1-i$. Only relations $x<y$ with $x<y$ as integers are added, so $\cC$ is closed. For $P\in\cC\setminus\cX_n$ we have $\sigma_P=\mathrm{id}$, so the $n^2/700$ pairs of (Q2) are in $\mathcal A$. Again $t_0=n^2/700$.
+
+\emph{Isomorphism classes.} We use (\ref{burn}). Suppose first that $\pi$ moves at most $10^{-4}n$ points. Let $\mathcal A$ be the set of pairs of fixed points of $\pi$, $\cC=\cC_\pi$ and $\iota(P)=P^{\rm op}$. Switching relations between fixed points keeps $\pi$ an automorphism, so $\cC_\pi$ is closed. As $T(P)\subset\Low\times\Top$, at most $10^{-4}n\cdot n$ pairs of $T(P)$ contain a moved point. Since $\frac1{700}-10^{-4}>\frac1{800}$, we can take $t_0=n^2/800$. If $\pi$ moves more points, we use $|\cC_\pi|\le2^{2+(1/4-\delta_K/5)n^2}$ from (Q3). Altogether
+\[n!\,|Z_{\Om_n^\unl}(b)|\le n!\,2^{2+(1/4-\delta_K/5)n^2}+2\,\vth^{\,n^2/800}e^{|b|Vn^2/2}\sum_\pi|\cC_\pi| ,\qquad\sum_\pi|\cC_\pi|=n!\,|\Om_n^\unl| .\]
+
+\emph{End.} We have $|\Om|\ge2^{n^2/4-1/4}$ in the first two cases and $|\Om|\ge2^{n^2/4-1/4}/n!$ in the third one. So the first term, divided by $|\Om|$, is at most $n!\,2^{3-9.7\cdot10^{-30}n^2/K^2}\le2^{-9\cdot10^{-30}n^2/K^2}$ for all $n$ that are large in terms of $K$. This proves the first statement of Theorem~\ref{general}. The second statement is proved in Section~\ref{growing}.\qed
+
+\begin{prop}\label{explicit} Let $d=4$, $0<\eps\le1$, $\phi$ as in \textup{(\ref{phi})} up to a real factor, and $\beta=|b\phi(0)|\notin2\pi\ZZ$. With $\vth$ and $K$ from Theorem~\ref{fixed}, all $n$ for which the bound of Theorem~\ref{general} holds with this $K$, and each of the three ensembles
+\[|Z_\Om(b)|\le\bigl(2^{-9\cdot10^{-30}n^2/K^2}+2\,\vth^{\,n^2/1600}\bigr)|\Om| .\]\end{prop}
+\begin{proof} We have $\frac{1+r}2=1-\frac\eps4$ for $r=1-\frac\eps2$. By (\ref{VK})
+\[\tfrac12|b|V_K=\tfrac{147}2\beta\bigl(1-\tfrac\eps2\bigr)^K\le\tfrac{147}2\beta\,e^{-\eps K/2}\le\tfrac1{1600}\ln\tfrac1\vth\]
+by the choice of $K$, since $1600\cdot\frac{147}2=117600$. Insert this in Theorem~\ref{general} and use $\frac1{800}-\frac1{1600}=\frac1{1600}$.\end{proof}
+Theorem~\ref{fixed}(a) follows, because $9>8$ and $1600<1700$ leave room for the factor $2$ and the sum of two terms, for $n$ large in terms of $\eps$ and $\beta$. For another dimension $d$ replace $147$ by $M_d$ and $117600$ by $800M_d$.
+
+\begin{proof}[Proof of Corollary~\ref{other}] Let $\vth$ be as in Theorem~\ref{general}, with $r$ chosen below; $\vth<1$ because $b\phi(0)\notin2\pi\ZZ$. It is enough that $\phi$ has tails $(K,r,V_K)$ with fixed $r$ and $V_K\to0$ as $K\to\infty$: then we fix $K$ with $\frac12|b|V_K\le\frac1{1600}\ln\frac1\vth$ and conclude as before.
+In the first case take $q<r<1$ and the density $\frac1{2\pi}\sum_{j\ge0}(\phi(K+j)-c_\infty)r^{-j}e^{-ijt}$ on the circle $w=re^{it}$. This is a Fourier series, and it gives (\ref{tail}) with $V_K\le\sum_jCq^{K+j}r^{-j}=Cq^K/(1-q/r)$.
+In the second case take $r=0$ and use $m^{-s}=\frac1{\Gamma(s)}\int_0^\infty t^{s-1}e^{-mt}\,dt$. With $w=e^{-t}$ this is $\int_0^1w^{m-K}d\mu(w)$ with a positive measure $\mu$ of mass $K^{-s}$. So $V_K=|C|K^{-s}$ for $K\ge m_0$. For the smeared actions use Lemma~\ref{moments}.\end{proof}
+
+\section{Smearing that grows with $n$: what the container step allows}\label{growing}
+Here we prove the second statement of Theorem~\ref{general}. In its first statement $n$ must be large in terms of $K$. We go through [P] and collect all places where this is used. The reader needs [P] at hand for this proof only. As above $\gamma_K=1/(3.2\cdot10^{13}K)$ is the number that is called $\beta$ in [P], and $\delta_K=\gamma_K^2/20$, and $\zeta=\frac1{4000}$ as in [P]. The places are:
+\begin{itemize}\itemsep0pt
+\item[(1)] [P, Proposition 7]: a family $\mathcal G$ of graphs, each with fewer than $\frac{\delta_K}{60}n^3$ triangles, that contains all triangle-free graphs, with $n!\,|\mathcal G|\le2^{\delta_Kn^2/20}$;
+\item[(2)] [P, Lemma 8]: $\gamma_Kn\ge4$, for the rounding of the number $N$ there;
+\item[(3)] [P, (4)], the bounds for the five exceptional events: $n\le0.01\,\gamma_K^2n^2$, $n\log n\le10^{-3}\gamma_Kn^2$ and $2n\le10^{-7}\gamma_Kn^2$;
+\item[(4)] the existence of fair sets: $4e^{-\zeta n/8}+2\cdot2^{0.01\zeta n}e^{-\zeta n/8}<1$, which does not contain $K$;
+\item[(5)] [P, Section 7] and the end of the proof here: $3+n\log n\le0.7\cdot10^{-30}n^2/K^2$, and $n\ge15$.
+\end{itemize}
+The other steps of [P] hold for all $n$. For $K\le n^{1/7}$ we have $n^2/K^2\ge n^{12/7}$. So (2) to (5) hold for all $n\ge n_1$ and $K\le n^{1/7}$, with an absolute $n_1$. It remains to prove (1) in this range.
+
+Let $G$ be the $3$-uniform hypergraph whose vertices are the $N=\binom n2$ pairs of elements of $[n]$ and whose edges are the triangles. The average degree is $n-2$, and two pairs are in at most one triangle. So in (Q6) $\delta_2=\frac1{\tau(n-2)}$, $\delta_3=\frac1{\tau^2(n-2)}$, and the co-degree function is at most $\frac6{\tau^2(n-2)}$. Put $\eta=\frac{\delta_K}{60}$ and
+\[\tau=\Bigl(\frac{432}{\eta\,(n-2)}\Bigr)^{1/2} .\]
+Then the hypothesis $\delta(G,\tau)\le\frac\eta{72}$ holds. As $\eta^{-1/2}=O(K)$, we have $\tau=O(Kn^{-1/2})<\frac12$ for $K\le n^{1/7}$ and large $n$. The triangle-free graphs are the independent sets. So there is a family $\mathcal G$ of graphs that contains all of them, each member has at most $\eta\binom n3<\eta n^3$ triangles, and
+\[\log|\mathcal G|\le c\log\tfrac1\eta\;N\tau\log\tfrac1\tau=O\bigl(Kn^{3/2}\log^2n\bigr) .\]
+This is at most $\frac1{40}\delta_Kn^2$, a constant times $n^2/K^2$, as soon as $K^3\log^2n\le c'n^{1/2}$ with a certain absolute $c'>0$. For $K\le n^{1/7}$ the left side is at most $n^{3/7}\log^2n$, and $\frac37<\frac12$. Also $n\log n\le\frac1{40}\delta_Kn^2$ for large $n$. This proves (1), and with it the second statement of Theorem~\ref{general}.\qed
+
+\begin{proof}[Proof of Theorem~\ref{grow}(c)] For small $x>0$ we have $-\ln\cos\frac x2\ge\frac{x^2}8$. So for large $n$
+\[\ln\frac1\vth=\min\Bigl\{-\ln\cos\frac{\beta_n}2,\,-\ln\bigl(1-\frac{\eps_n}4\bigr)\Bigr\}\ge\min\Bigl\{\frac{k_0^2\eps_n^3}8,\frac{\eps_n}4\Bigr\}=\frac{k_0^2\eps_n^3}8 .\]
+The number $K$ of Theorem~\ref{fixed} is therefore at most $1+\frac2{\eps_n}\ln\bigl(\frac{940800}{k_0}\eps_n^{-3/2}\bigr)\le\frac4{\eps_n}\ln\frac1{\eps_n}$ for large $n$. Since $\frac1{\eps_n}\le n^{1/7}/\log n$ and $\ln\frac1{\eps_n}\le\frac17\ln n$, this is at most $\frac{4\ln2}7n^{1/7}<n^{1/7}$. So Theorem~\ref{general} holds with this $K$ for large $n$, and we can use Proposition~\ref{explicit}. The second term there is at most $2\exp(-k_0^2\eps_n^3n^2/12800)$. The first one is $\exp(-c''n^2/K^2)$ with an absolute $c''>0$, and $n^2/K^2\ge\eps_n^2n^2/(16\ln^2\frac1{\eps_n})$. This is larger than any constant multiple of $\eps_n^3n^2$ for large $n$, because $\eps_n\ln^2\frac1{\eps_n}\to0$.\end{proof}
+
+\section{The three-layer sum}\label{three}
+Consider quadruples $(A_1,A_2,A_3,R)$, where $[n]$ is the disjoint union of $A_1,A_2,A_3$ and $R\subset(A_1\times A_2)\cup(A_2\times A_3)$. For such a quadruple let $P_R$ be the relation $R\cup(A_1\times A_3)$. It is a partial order for every $R$. We write $m=|A_2|$ and $h=n-m=|A_1|+|A_3|$. $T_n(1)$ is the number of quadruples, and $T_n(z)$ is the sum of $z^{|R|}$ over all quadruples. We often use
+\begin{equation}\label{outside}\sum_{m\notin[0.4n,\,0.6n]}\binom nm2^{n-m}2^{m(n-m)}\le3^n2^{0.24n^2},\qquad T_n(1)\ge2^{(n^2-1)/4} .\end{equation}
+
+\begin{lemma}[size of $T_n$]\label{size0} Let $z=e^{ix}$ with $x$ real, $\bh=\dist(x,2\pi\ZZ)$ and $\theta=\cos\frac{\bh}2=\frac12|1+z|$.
+
+\textup{(a)} For large $n$ and all $x$ we have $|T_n(z)|\le(\theta^{0.24n^2}+2^{-n^2/200})\,T_n(1)$.
+
+\textup{(b)} If $\bh\le1$, then $|T_n(z)|=\theta^{n^2/4}\,T_n(1)\,(1+\rho)$ with $|\rho|\le14\bh$ for all $n\ge1$. The same holds for the sum $\sum_m\binom nm2^{n-m}|1+z|^{m(n-m)}$ in place of $|T_n(z)|$.\end{lemma}
+\begin{proof} (a) For $0.4n\le m\le0.6n$ we have $m(n-m)\ge0.24n^2$. For the other $m$ use (\ref{outside}).
+
+(b) Let $\beta'=\pm\bh$ be the representative of $x$ in $(-\pi,\pi]$. Then $1+z=2\theta e^{i\beta'/2}$. With $j=m-\frac n2$ we have $m(n-m)=\frac{n^2}4-j^2$, so
+\[T_n(z)=\theta^{n^2/4}\,e^{i\beta'n^2/8}\,T_n(1)\sum_mp_m\exp\Bigl(\bigl(\ln\tfrac1\theta-\tfrac{i\beta'}2\bigr)j^2\Bigr),\quad p_m=\frac{\binom nm2^{n-m}2^{m(n-m)}}{T_n(1)} .\]
+Here $\sum_mp_m=1$. Comparison with the term $m=\lfloor\frac n2\rfloor$ gives $p_m\le2^{1-j^2+|j|}$. For $\bh\le1$ we have $\ln\frac1\theta\le\frac17\bh^2$, so the factor in front of $j^2$ has modulus at most $\bh$ and real part at most $\frac17$. From $|e^y-1|\le|y|e^{\max(\mathrm{Re}\,y,0)}$ we see that the sum differs from $1$ by at most
+\[\bh\sum_m2^{1-j^2+|j|}\,j^2\,e^{j^2/7}\le14\,\bh .\]
+(The sum over all $j\in\ZZ$ and the sum over all $j\in\ZZ+\frac12$ are both less than $13.9$.) For the sum of absolute values leave out $i\beta'/2$.\end{proof}
+
+\subsection*{Three fixed layers}
+\begin{prop}\label{matching} Let $\phi(k)=\int_{|w|\le r}w^kd\nu(w)$ for $k\ge0$, $|\nu|\le V$, $\gamma=1-r\in(0,1]$, $z=e^{ib\phi(0)}$, and $|b|V\le\frac\gamma{24}$. Fix $A_1,A_2,A_3$ with $m\ge1$ and $h\le1.5\,m$. Then
+\[\sum_Re^{ibS(P_R)}=(1+z)^{mh}(1+E),\qquad|E|\le\sum_{\mu\ge1}X^\mu,\qquad X=\tfrac{h^2}4\,e^{-0.187\,\gamma m} .\]\end{prop}
+\begin{proof} \emph{Expansion.} For $u\in A_1$, $v\in A_3$ let $k_{uv}$ be the number of the $x\in A_2$ with $(u,x),(x,v)\in R$. The pairs of $R$ have empty intervals, and $|I(u,v)|=k_{uv}$. So
+\begin{equation}\label{SR}S(P_R)=\phi(0)|R|+\sum_{u\in A_1,\,v\in A_3}\phi(k_{uv}).\end{equation}
+Expand the exponential series. A product of $j\ge1$ points of the disc $\{|w|\le r\}$ is in the disc. So there is a complex measure $\lambda$ on the disc with
+\[e^{ib\phi(k)}=1+\int w^kd\lambda(w)\quad(k\ge0),\qquad|\lambda|\le q:=e^{|b|V}-1 .\]
+Multiply out over all pairs $(u,v)$:
+\[\sum_Re^{ibS(P_R)}=\sum_{\Gamma\subset A_1\times A_3}\int\prod_{(u,v)\in\Gamma}d\lambda(w_{uv})\sum_Rz^{|R|}\prod_{(u,v)\in\Gamma}w_{uv}^{k_{uv}} .\]
+The elements $x\in A_2$ are independent of each other. So the inner sum is $C(\Gamma,w)^m$ with
+\begin{equation}\label{column}C(\Gamma,w)=\sum_{\sigma\in\{0,1\}^{A_1\cup A_3}}z^{|\sigma|}\prod_{(u,v)\in\Gamma}w_{uv}^{\sigma_u\sigma_v} .\end{equation}
+
+\emph{One column.} We regard $\Gamma$ as a bipartite graph. Choose a maximal matching $M\subset\Gamma$, by a rule that is fixed for all $\Gamma$. Let $\mu=|M|$ and let $W$ be the set of its $2\mu$ ends. Put $\theta=\cos\frac{b\phi(0)}2$. We claim
+\begin{equation}\label{Cbound}|C(\Gamma,w)|\le D_\mu:=(3+r)^\mu(2\theta)^{h-2\mu} .\end{equation}
+Fix $\sigma$ on $W$. An element $y\notin W$ has neighbours in $\Gamma$ only in $W$, because $M$ is maximal. So the sums over the $\sigma_y$ with $y\notin W$ factorise. Each is $1+z\xi$, where $\xi$ is a product of numbers $w_{uv}$, possibly the empty product $1$. So $\xi=1$ or $|\xi|\le r$, and the modulus is at most $\max\{2\theta,1+r\}$. This is $2\theta$: from $|b\phi(0)|\le|b|V\le\frac\gamma{24}$ we get $2\theta\ge2-\frac14(b\phi(0))^2\ge2-\gamma=1+r$. The factors of the pairs of $\Gamma$ inside $W$ have modulus at most $1$. The factor of a pair $(u,v)\in M$ has modulus at most $r$ if $\sigma_u=\sigma_v=1$. So the sum over $\sigma$ on $W$ is at most $(3+r)^\mu$. This proves (\ref{Cbound}).
+
+\emph{Sum over $\Gamma$.} $\Gamma=\emptyset$ gives $(1+z)^{mh}$, of modulus $(2\theta)^{mh}$. There are at most $(\frac{h^2}4)^\mu$ matchings of size $\mu$. For a given $M$ every pair of $\Gamma$ has an end in $W$. As $W$ has $\mu$ elements in $A_1$ and $\mu$ in $A_3$, there are at most $\mu|A_3|+\mu|A_1|=\mu h$ such pairs in $A_1\times A_3$. So the sum of $q^{|\Gamma|}$ over these $\Gamma$ is at most $(1+q)^{\mu h}=e^{|b|V\mu h}$. Hence
+\[|E|\le\sum_{\mu\ge1}\Bigl[\frac{h^2}4\,e^{|b|Vh}\Bigl(\frac{3+r}{4\theta^2}\Bigr)^m\Bigr]^\mu .\]
+Finally $\ln\frac{3+r}4=\ln(1-\frac\gamma4)\le-\frac\gamma4$. For $|x|\le\frac1{24}$ we have $-2\ln\cos\frac x2\le0.2525\,x^2$, so $2\ln\frac1\theta\le0.2525\,\frac{\gamma^2}{576}\le\frac\gamma{2200}$. And $|b|Vh\le\frac\gamma{24}\cdot1.5\,m=\frac{\gamma m}{16}$. As $\frac14-\frac1{16}-\frac1{2200}>0.187$, the bracket is at most $X$.\end{proof}
+
+\subsection*{All three-layer orders at small coupling}
+Let $\cR_n\subset\Om_n$ be the set of the orders $P_R$ that come from a quadruple with $0.4n\le m\le0.6n$, $|A_1|\ge\frac h{10}$, $|A_3|\ge\frac h{10}$, in which every $x\in A_2$ is joined by $R$ to an element of $A_1$ and to an element of $A_3$. By (\ref{Q4}) and step 1 in the proof of Theorem~\ref{compare} below, almost all orders are in $\cR_n$.
+
+\begin{prop}\label{small} Let $\phi,\nu,V,\gamma,z$ be as in Proposition~\ref{matching}, $|b|V\le\frac\gamma{24}$ and $\gamma n\ge42\ln n$. There is an absolute $c'>0$ such that for $n$ larger than an absolute constant
+\begin{align*}\textup{(a)}\quad&\sum_{(A_1,A_2,A_3,R)}e^{ibS(P_R)}=T_n(z)\bigl(1+O(n^2e^{-\gamma n/14})\bigr)\quad\text{(all quadruples)};\\\textup{(b)}\quad&\sum_{P\in\cR_n}e^{ibS(P)}=T_n(z)\bigl(1+O(2^{-c'n}+n^2e^{-\gamma n/14})\bigr) .\end{align*}\end{prop}
+For the smeared action in $d=4$ the hypotheses are $\beta\le\eps/7056$ and $\eps n\ge84\ln n$. So here $\beta$ may be fixed; it need not go to $0$ with $n$. But this is a statement about three-layer orders only. It does not say that they dominate the sum over all orders; see Section~\ref{open}.
+\begin{proof} Let $x=b\phi(0)$. Then $\bh=|x|\le|b|V\le\frac1{24}$, and $14\bh\le\frac7{12}$. By Lemma~\ref{size0}(b)
+\begin{equation}\label{four}\Sigma:=\sum_m\binom nm2^{n-m}|1+z|^{m(n-m)}\le4\,|T_n(z)|,\qquad T_n(1)\le3\,\theta^{-n^2/4}|T_n(z)| .\end{equation}
+Since $\ln\frac1\theta\le\frac{\bh^2}7$, we have $\theta^{-n^2/4}\le\exp(\bh^2n^2/28)\le e^{n^2/16000}$. With (\ref{outside}) the layers with $m\notin[0.4n,0.6n]$ contribute to all sums in this proof at most $3^n2^{0.24n^2}\le2^{-n^2/400}|T_n(z)|$ for large $n$, also in absolute value.
+
+(a) For $0.4n\le m\le0.6n$ we have $h\le0.6n\le1.5m$, and, as $0.187\cdot0.4>\frac1{14}$, $X\le0.09\,n^2e^{-\gamma n/14}\le\frac{0.09}n$. So $|E|\le2X$. Add up Proposition~\ref{matching} over the layers. The error is at most $n^2e^{-\gamma n/14}\,\Sigma$, and (\ref{four}) gives (a).
+
+(b) On the quadruples in the definition of $\cR_n$ the map $(A_1,A_2,A_3,R)\mapsto P_R$ is injective: $A_1$ is the set of minimal and $A_3$ the set of maximal elements. Fix $A_1,A_2,A_3$ with $a=|A_1|\ge\frac h{10}$ and $a'=|A_3|\ge\frac h{10}$. In the expansion above only those $\sigma$ occur now that are not $0$ on $A_1$ and not $0$ on $A_3$. If $\sigma$ is $0$ on $A_1$ or on $A_3$, all factors $w_{uv}^{\sigma_u\sigma_v}$ are $1$. So (\ref{column}) is replaced by
+\[C'(\Gamma,w)=C(\Gamma,w)-(1+z)^a-(1+z)^{a'}+1 .\]
+Let $\Gamma\ne\emptyset$. We have $\mu\le\min(a,a')$ and $D_\mu\ge(2\theta)^h(\frac34)^\mu$. So each of the three new terms, divided by $D_\mu$, is at most $\bigl(\frac4{3\cdot2\theta}\bigr)^{\min(a,a')}\le1.49^{-h/10}$, because $2\theta\ge1.999$. Hence $|C'|^m\le D_\mu^m(1+3\cdot1.49^{-h/10})^m\le2D_\mu^m$ for large $n$, and the sum over $\Gamma\ne\emptyset$ is at most twice the bound in Proposition~\ref{matching}. For $\Gamma=\emptyset$
+\[C'^m=(1+z)^{mh}\bigl(1+O(m\,1.9^{-h/10})\bigr) .\]
+So the sum over the admissible $R$ is $(1+z)^{mh}\bigl(1+O(n^2e^{-\gamma n/14}+n\,1.9^{-0.04n})\bigr)$. For given $A_2$ there are $2^h$ ways to split the other elements into $A_1$ and $A_3$. The splits with $a<\frac h{10}$ or $a'<\frac h{10}$ are a fraction of at most $2\cdot2^{-(1-H(0.1))h}\le2^{1-0.53h}$, where $H$ is the binary entropy. Leaving them out of $T_n(z)$ costs at most $2^{1-0.2n}\,\Sigma$. Now (\ref{four}) gives (b).\end{proof}
+
+\section{Proof of Theorem \ref{compare} and of its consequences}\label{compproof}
+In this section $C$ and $c>0$ are absolute constants, which may change from line to line.
+
+\emph{Step 1: from orders to quadruples.} Let $\mathcal U$ be the set of quadruples with $0.4n\le m\le0.6n$ in which every $x\in A_2$ has an $R$-neighbour in $A_1$ and one in $A_3$. On $\mathcal U$ the map to $P_R$ is injective, as in the last proof. The quadruples that are not in $\mathcal U$ are at most $2^{-cn}T_n(1)$. For $m$ outside $[0.4n,0.6n]$ this is (\ref{outside}). For the other $m$ fix $A_2$ and choose the rest uniformly at random. An element $y\notin A_2$ is in $A_1$ and joined to a given $x$ with probability $\frac14$, independently for all $y$. So $x$ has no neighbour in $A_1$ with probability $(\frac34)^{n-m}\le(\frac34)^{0.4n}$. The same holds for $A_3$, and there are at most $n$ elements $x$.
+By (\ref{Q4}) at most $C2^{-cn}|\Om_n|$ orders are not of the form $P_R$ with a quadruple in $\mathcal U$. With (\ref{burn}) and (\ref{Q5}) for isomorphism classes we get, for every $b$ and in both cases of the theorem,
+\begin{equation}\label{quad}\Bigl|Z_n(b)-\sum_{(A_1,A_2,A_3,R)}e^{ibS(P_R)}\Bigr|\le C2^{-cn}|\Om_n| .\end{equation}
+
+\emph{Step 2: part \textup{(a)}.} By (\ref{SR})
+\[\bigl|e^{ibS(P_R)}-z^{|R|}\bigr|\le|b|\sum_{u\in A_1,v\in A_3}|\phi(k_{uv})|\le|b|V\sum_{u,v}r^{k_{uv}} .\]
+If $R$ is uniformly random, the mean of $r^{k_{uv}}$ is $(\frac{3+r}4)^m=(1-\frac\gamma4)^m$. For $m\ge0.4n$ this is at most $e^{-\gamma n/10}$, and there are at most $\frac{n^2}4$ pairs $(u,v)$. For the quadruples with $m<0.4n$ use the bound $2$ and (\ref{outside}). The sum of $z^{|R|}$ over all quadruples is $T_n(z)$, and $T_n(1)\le2|\Om_n|$. With (\ref{quad}) this proves (a).
+
+\emph{Step 3: part \textup{(b)}.} By Proposition~\ref{small}(a) the sum over all quadruples is $T_n(z)(1+O(n^2e^{-\gamma n/14}))$. By (\ref{four}) and $\ln\frac1\theta\le\frac17(b\phi(0))^2\le\frac{c_1^2}{7n}$ we have $|\Om_n|\le2T_n(1)\le6\,e^{c_1^2n/28}\,|T_n(z)|$. So the error in (\ref{quad}) is at most $C2^{-cn}e^{c_1^2n/28}|T_n(z)|$. If $c_1$ is small enough in terms of $c$, this is at most $C2^{-cn/2}|T_n(z)|$.\qed
+
+\begin{cor}[limit law]\label{law} Take the smeared action in $d=4$ with any $\eps_n\in(0,1]$ and any real $b_n$, and let $x_n=b_n\phi(0)$, where $\phi=\phi_n$ is given by \textup{(\ref{phi})}. Suppose that $|x_n|\,n^2e^{-\eps_nn/20}\to0$ and $n\,\dist(x_n,2\pi\ZZ)\to t\in[0,\infty]$. Then for labelled orders and for isomorphism classes
+\[\frac{|Z_\Om(b_n)|}{|\Om|}\longrightarrow e^{-t^2/32}\qquad(e^{-\infty}=0) .\]\end{cor}
+\begin{proof} By Lemma~\ref{moments} the second error term in Theorem~\ref{compare}(a) is $147|x_n|n^2e^{-\eps_nn/20}\to0$. For isomorphism classes note that $n!\,|\Om_n^\unl|/|\Om_n|\to1$ by (\ref{burn}) and (\ref{Q5}). So it is enough to find the limit of $|T_n(z)|/T_n(1)$, $z=e^{ix_n}$. Let $\bh=\dist(x_n,2\pi\ZZ)$. If $t<\infty$, then $\bh\to0$, and Lemma~\ref{size0}(b) gives $(1+o(1))\cos(\frac{\bh}2)^{n^2/4}=(1+o(1))\exp(-(1+o(1))\frac{n^2\bh^2}{32})\to e^{-t^2/32}$. If $t=\infty$, use Lemma~\ref{size0}(a) and $\cos\frac{\bh}2\le e^{-\bh^2/8}$: the ratio is at most $e^{-0.03\,n^2\bh^2}+2^{-n^2/200}\to0$.\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fixed}(b)] Here $\eps$ and $x_n=-\beta\in2\pi\ZZ$ do not depend on $n$. So Corollary~\ref{law} applies with $t=0$.\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{sharp}] The density $\frac1{2\pi}\sum_{j<K}\phi(j)2^je^{-ijt}$ on the circle $w=\frac12e^{it}$ gives $\phi(m)=\int w^md\nu(w)$ for all $m\ge0$, with $|\nu|\le\sum_{j<K}|\phi(j)|2^j$ and $\gamma=\frac12$. Now $z=1$, and Theorem~\ref{compare}(a), (\ref{Q4}) and (\ref{Q5}) give the limit $1$.\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{grow}(a), (b), (d)] We have $b=1$, $|x_n|=\beta_n=k_0\eps_n^{3/2}\to0$ and $n\beta_n=k_0(\eps_nn^{2/3})^{3/2}$.
+
+(a) In the first two cases $\eps_nn\ge c\,n^{1/3}$ for large $n$ with some $c>0$, and in the third one $n^2e^{-\eps_nn/20}\le\frac1n$. So in all cases $\beta_nn^2e^{-\eps_nn/20}\to0$, and Corollary~\ref{law} applies with $t=\infty$, $t=k_0s^{3/2}$ and $t=0$.
+
+(b) We check the hypotheses of Theorem~\ref{compare}(b), with $\gamma=\frac{\eps_n}2$ and $V=147\beta_n$. The first one is $\beta_n\le\eps_n/7056$; it holds for large $n$ because $\beta_n/\eps_n=k_0\eps_n^{1/2}\to0$. The second one holds because $\beta_nn^{1/2}=k_0(\eps_nn^{1/3})^{3/2}\to0$. The third one is $\eps_nn\ge84\ln n$. So $Z_n$, multiplied by $n!$ for isomorphism classes, is $T_n(e^{-i\beta_n})(1+O(2^{-cn}+n^2e^{-\eps_nn/28}))$, and $n^2e^{-\eps_nn/28}\le\frac1n$. By Lemma~\ref{size0}(b), (\ref{Q4}) and (\ref{Q5}) the modulus of $Z_n$ is $(1+o(1))(\cos\frac{\beta_n}2)^{n^2/4}|\Om|$, and
+\[-\frac{n^2}4\ln\cos\frac{\beta_n}2=(1+o(1))\frac{k_0^2\,\eps_n^3\,n^2}{32}=(1+o(1))\frac{k_0^2}{32}\,(\eps_nn^{1/3})^3\,n=o(n) .\]
+
+(d) By Theorem~\ref{compare}(a) and Lemma~\ref{size0}(a) the ratio is at most $C2^{-cn}+C\beta_nn^2e^{-\eps_nn/20}+2\exp(-0.03\,k_0^2\eps_n^3n^2)$. Suppose $\eps_n\ge c_2n^{-1/3}$. Then $\eps_nn(\frac1{20}-\frac1{21})$ is at least of the order $n^{2/3}$ and beats $\ln n$. In the last term $\eps_n^3n^2=\eps_nn\cdot\eps_n^2n$ and $\eps_n^2n\ge c_2^2n^{1/3}\to\infty$. And $\eps_n\to0$ takes care of the first term. So each of the three terms is at most $\frac13e^{-\eps_nn/21}$ for large $n$.\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cont}] Now $\beta=\frac4{\sqrt6}\frac{\ell^2}{\lp^2}\bigl(\frac\ell\lk\bigr)^6=\frac4{\sqrt6}\frac{\ell^8}{\lp^2\lk^6}$, $n^2=\frac{L^8}{\ell^8}$ and $\eps n=(L/\lk)^4$. So $n\beta\to0$, and $|T_n(z)|/T_n(1)\to1$ by Lemma~\ref{size0}(b). The second error term in Theorem~\ref{compare}(a) is $147\beta n^2e^{-\eps n/20}=147\cdot\frac4{\sqrt6}\cdot\frac{L^8}{\lp^2\lk^6}e^{-(L/\lk)^4/20}$, and $147\cdot\frac4{\sqrt6}<240.1$. The other error term goes to $0$. (If $n$ is not an integer, round it; this does not change the limit.)\end{proof}
+
+\section{An open question: fixed small coupling}\label{open}
+Theorem~\ref{compare}(b) needs $\beta\le c_1n^{-1/2}$. For the action without smearing, [N] proves that the three-layer sum is equal to the full sum up to a small relative error for all fixed phases per link up to $0.12$. For the smeared action we do not know this.
+
+\begin{question}\label{q} Is there for every $\eps\in(0,1]$ a number $\beta_0(\eps)>0$ such that, for the smeared action in $d=4$ and all fixed $0<\beta\le\beta_0(\eps)$, the sum over all labelled orders is $T_n(e^{-i\beta})(1+O(2^{-cn}))$ with some $c=c(\eps)>0$?\end{question}
+
+Proposition~\ref{small} answers this for the three-layer orders of $\cR_n$. What is missing are the other orders. There are far more of them than $|T_n(z)|$, so one cannot take absolute values. The method of [N] writes the sum over orders with a few exceptional elements exactly, with free bits for all other links. For the smeared action the size of an interval that begins at an exceptional element is not a sum of bits. It counts elements that are connected to its ends by at least one of several paths, so it contains an ``or'' of products of bits, and Lemma~\ref{cube} does not apply. We expect that this can be handled, with a $\beta_0(\eps)$ that is a small constant times $\eps$ at best. We have no proof, and we do not claim it.
+
+\section{What the results mean, and their limits}\label{limits}
+\emph{Averaging scales.} Let $\eps=(\ell/\lk)^4$ and $n=(L/\ell)^4$. Then $\eps\ll n^{-1/3}$ is the same as $\lk\gg(\ell^2L)^{1/3}$. This length occurs in the literature. Benincasa and Dowker write on the last page of \cite{BD}, about how large $\lk$ must be for the action to be a good approximation to the Einstein--Hilbert action, that ``a rough estimate is reported that in dimension 4, $\lk\gg(\ell^2L)^{1/3}$''. They refer to Sorkin \cite{Sor}. Sorkin's estimate is about something else. He asks when the fluctuations of the discrete d'Alembertian are small at each single element, and gives ``a very crude estimate that I will not reproduce here''. For a field of wavelength $\lambda$ and with the Hubble radius for $L$ it is $\lambda^2\ell^2L\ll\lk^5$. Together with $\lambda\gg\lk$ this gives $\lk^3\gg\ell^2L$. So this is a condition that is necessary for small fluctuations at single elements. It is a heuristic, not a theorem. Benincasa and Dowker carried it over to the action, for spacetimes whose curvature is nearly constant over the length $\lk$. Their sentence is about the action without smearing, and $\lk$ is there the length over which the curvature varies slowly. We use the same length as a scale for the smeared action; this is our reading, not theirs. In both papers $L$ is the Hubble radius, while here $L=n^{1/4}\ell$ is the size of the causal set. Sorkin also says that a sum over the elements, or the sum over causal sets, may counteract the fluctuations, and that this could remove the need for an intermediate length altogether.
+
+With this in mind, Theorem~\ref{grow}(b) says: for all averaging scales suggested by this estimate, up to $\lk\le L(84\ln n)^{-1/4}$, and for every fixed $\ell/\lp$, the sum over all causal sets with the smeared action is asymptotically a sum over three-layer orders, and the phases reduce it, compared with the number of causal sets, only by a factor $e^{-o(n)}$. Suppression by $2^{-cn^2}$ is proved for fixed $\eps$ and $\beta\notin2\pi\ZZ$. For $\eps_n\to0$ with $\eps_n\ge n^{-1/7}\log n$ the proved bound is that of Theorem~\ref{grow}(c), and for $\eps_n\ll n^{-1/3}$ such a strong suppression is excluded.
+
+\medskip\noindent\emph{Limits.}
+\begin{itemize}\itemsep1pt
+\item[(1)] The sum is compared with the \emph{number} of causal sets. That the ratio is small does not show that causal sets like spacetimes dominate the sum. The bound $2^{-cn^2}|\Om|$ is still far larger than the number of causal sets that come from sprinklings into a fixed region of Minkowski space.
+\item[(2)] The numbers $n_0$, $n_1$, $n_2$ are not explicit, and they must be very large. The constant $c$ in Theorem~\ref{fixed} is less than $10^{-29}$. Nothing about the theorems can be seen at sizes for which the orders can be enumerated.
+\item[(3)] Each causal set has the weight $1$ and the pure phase $e^{iS}$; for labelled orders the weight is the number of labellings. Other measures, real weights as in \cite{Sur}, and sums over restricted classes such as two-dimensional orders are not treated.
+\item[(4)] For naturally labelled orders only the upper bounds are proved, Theorems \ref{fixed}(a), \ref{grow}(c), \ref{general} and Corollary~\ref{other}. The value of the sum at the exceptional couplings, the limit law and the comparison with three layers are proved for labelled orders and isomorphism classes.
+\item[(5)] For $\eps_n$ between $n^{-1/3}$ and $n^{-1/7}\log n$ only the bound $e^{-\eps_nn/21}$ is proved. For $\eps_n<60(\ln n)/n$ and fixed $\ell/\lp$, that is for $\lk$ close to the size $L$ of the whole causal set, Theorem~\ref{grow} says nothing. Corollary~\ref{law} reaches a little further, down to $\eps_n=11(\ln n)/n$, where the ratio still tends to $1$; for $\eps_n\le10(\ln n)/n$ nothing is proved.
+\item[(6)] That three-layer orders dominate at a small \emph{fixed} phase per link is not proved (Question~\ref{q}).
+\item[(7)] The condition of \cite{Sor,BD} on the averaging scale is used only for comparison. No theorem here depends on it, and no theorem here says anything about its truth.
+\end{itemize}
+
+\section*{Programs}
+The text and the programs are at\nopagebreak
+{\makeatletter\@beginparpenalty=10000\makeatother\begin{center}\texttt{https://github.com/arhancanli/quantavane-causal-set-smeared-action}.\end{center}}
+The folder \texttt{programs} contains four small programs in Python. They need no further package and run together in a few seconds. One tests the definition of $f_d$: the printed formulas for $d=2$ and $d=4$ and the meaning of the smeared action as a mean over random suborders, in exact fractions, and Lemma~\ref{moments} numerically. One tests Lemma~\ref{tailswitch} from the definitions, on all naturally labelled orders with $5$ elements and all splits, and on random orders with up to $15$ elements in which all kinds of intervals in (\ref{size}) occur. If condition (b1) or (b2) is left out, it finds counterexamples, as it must. One computes the path sums over all orders with $n\le6$ for the three ensembles, and compares them for smaller $n$ with a second method. One tests (\ref{Cbound}), Proposition~\ref{matching} and the constant in Lemma~\ref{size0}(b) on small cases.
+The proofs do not depend on the programs. The path sums for $n\le6$ neither support nor contradict the theorems, which are about very large $n$. For example, at $\eps=0.3$ and $\beta=2\pi$, where the ratio $|Z|/|\Om|$ for labelled orders tends to $1$, it is $0.94$, $0.78$, $0.59$ for $n=4,5,6$.
+
+\section*{Formal proof}
+Nothing in this paper is proved in Lean. The main theorem of [P] and the statements (\ref{Q4}) and, with $2^{-n/1800}$, (\ref{Q5}) from [N] are proved in Lean~4 in the repositories of these papers. What is new here, Lemmas \ref{moments}, \ref{cube}, \ref{tailswitch}, \ref{size0}, Propositions \ref{explicit}, \ref{matching}, \ref{small} and the theorems, is proved by hand.
+
+\section*{Use of artificial intelligence}
+Artificial intelligence was used for assistance in this work: in finding and writing the proofs, the programs, the search of the literature, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it.
+
+\begin{thebibliography}{99}\itemsep0pt
+\bibitem{BD} D.~M.~T.~Benincasa, F.~Dowker, The scalar curvature of a causal set, Phys.\ Rev.\ Lett.\ 104 (2010) 181301, arXiv:1001.2725.
+\bibitem{P} A.~Canli, The path sum over all causal sets is smaller than the number of causal sets by a factor $2^{-cn^2}$, preprint, version 2.0, December 2026,\hfill\break\texttt{https://github.com/arhancanli/quantavane-causal-set-sum}.
+\bibitem{N} A.~Canli, Three-layer orders dominate the causal set path sum near zero coupling, preprint, version 2.4, December 2026,\hfill\break\texttt{https://github.com/arhancanli/quantavane-causal-set-near-zero-coupling}.
+\bibitem{L} A.~Canli, Lower bounds for the path sum over causal sets, preprint, version 1.3, December 2026,\hfill\break\texttt{https://github.com/arhancanli/quantavane-causal-set-lower-bound}.
+\bibitem{CCS1} P.~Carlip, S.~Carlip, S.~Surya, Path integral suppression of badly behaved causal sets, Class.\ Quantum Grav.\ 40 (2023) 095004, arXiv:2209.00327.
+\bibitem{CCS2} P.~Carlip, S.~Carlip, S.~Surya, The Einstein--Hilbert action for entropically dominant causal sets, Class.\ Quantum Grav.\ 41 (2024) 145005, arXiv:2311.18238.
+\bibitem{Car} S.~Carlip, Causal sets and an emerging continuum, Gen.\ Relativ.\ Gravit.\ 56 (2024) 95, arXiv:2405.14059.
+\bibitem{Dhar} D.~Dhar, Entropy and phase transitions in partially ordered sets, J.\ Math.\ Phys.\ 19 (1978) 1711--1713.
+\bibitem{DG} F.~Dowker, L.~Glaser, Causal set d'Alembertians for various dimensions, Class.\ Quantum Grav.\ 30 (2013) 195016, arXiv:1305.2588.
+\bibitem{DLL} F.~Dowker, R.~Liu, D.~Lloyd-Jones, Timelike boundary and corner terms in the causal set action, Class.\ Quantum Grav.\ 42 (2025) 205006, arXiv:2501.00139.
+\bibitem{KR} D.~J.~Kleitman, B.~L.~Rothschild, Asymptotic enumeration of partial orders on a finite set, Trans.\ Amer.\ Math.\ Soc.\ 205 (1975) 205--220.
+\bibitem{LC} S.~P.~Loomis, S.~Carlip, Suppression of non-manifold-like sets in the causal set path integral, Class.\ Quantum Grav.\ 35 (2018) 024002, arXiv:1709.00064.
+\bibitem{MSS} A.~Mathur, A.~A.~Singh, S.~Surya, Entropy and the link action in the causal set path-sum, Class.\ Quantum Grav.\ 38 (2021) 045017, arXiv:2009.07623.
+\bibitem{ST} D.~Saxton, A.~Thomason, Hypergraph containers, Invent.\ Math.\ 201 (2015) 925--992, arXiv:1204.6595.
+\bibitem{Sor} R.~D.~Sorkin, Does locality fail at intermediate length-scales?, arXiv:gr-qc/0703099.
+\bibitem{Sur} S.~Surya, Evidence for the continuum in 2D causal set quantum gravity, Class.\ Quantum Grav.\ 29 (2012) 132001, arXiv:1110.6244 (there with the title: Evidence for a phase transition in 2D causal set quantum gravity).
+\end{thebibliography}
+\end{document}

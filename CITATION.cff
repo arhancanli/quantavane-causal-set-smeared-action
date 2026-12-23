@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use these results or the programs, please cite them as below."
+title: "The path sum over all causal sets with the smeared action"
+authors:
+  - family-names: Canli
+    given-names: Arhan
+    affiliation: Quantavane
+    email: arhan@quantavane.com
+date-released: 2026-12-23
+version: "1.0"
+license: CC-BY-4.0
+repository-code: "https://github.com/arhancanli/quantavane-causal-set-smeared-action"
+preferred-citation:
+  type: article
+  title: "The path sum over all causal sets with the smeared action"
+  authors:
+    - family-names: Canli
+      given-names: Arhan
+      affiliation: Quantavane
+  year: 2026
+  url: "https://github.com/arhancanli/quantavane-causal-set-smeared-action"

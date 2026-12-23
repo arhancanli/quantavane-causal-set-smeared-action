@@ -1,0 +1,37 @@
+name: Checks
+on:
+  push:
+    paths: ['programs/**', '.github/workflows/checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+# run_and_check.sh requires the line "RESULT ALL CHECKS PASSED" in the whole output of a program
+# and stops if the program ends with an error or if the word FAILED or VIOLATION occurs.
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Definition of the smeared action
+        run: set -o pipefail; ./run_and_check.sh python3 check_action.py
+      - name: Control, a wrong definition must be rejected
+        run: |
+          set -o pipefail
+          if ./run_and_check.sh python3 check_action.py --wrong > control.log 2>&1; then cat control.log; echo "the wrong definition was accepted"; exit 1; fi
+          cat control.log
+          if ! grep -q 'FAILED:' control.log; then echo "the control ended for another reason than a failed check"; exit 1; fi
+          echo "the wrong definition was rejected, as it must be"
+      - name: Switching lemma with a tail, small orders
+        run: set -o pipefail; ./run_and_check.sh python3 check_switching.py
+      - name: Path sums over all orders with at most 6 elements
+        run: set -o pipefail; ./run_and_check.sh python3 check_sums.py
+      - name: Statements on the three-layer sum
+        run: set -o pipefail; ./run_and_check.sh python3 check_three_layers.py

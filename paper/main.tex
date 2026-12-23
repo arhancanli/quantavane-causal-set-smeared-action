@@ -11,7 +11,7 @@
 \emergencystretch=1.5em
 \title{The path sum over all causal sets with the smeared action}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, version 1.0, 23 December 2026}
+\date{Preprint, version 1.1, 23 December 2026}
 \begin{document}
 \maketitle
 
@@ -41,8 +41,20 @@ The smeared action is used in simulations. The simulations of Surya \cite{Sur} f
 \begin{quote}\emph{Do the phases of the smeared action suppress the sum over all causal sets, and what happens when the smearing length grows with the size of the causal set?}\end{quote}
 
 \subsection*{What was known}
-For the action (\ref{BDG}) and for the link action $N_0$ there are results on parts of the sum. Loomis and Carlip \cite{LC} treated the orders with two layers. Mathur, Singh and Surya \cite{MSS} treated the typical three-layer orders and other layered orders with the link action. Carlip, Carlip and Surya \cite{CCS1,CCS2} showed that for typical layered orders the full action reduces to the link action to leading order; see also the review \cite{Car}. These papers find that typical layered orders are strongly suppressed in a range of larger couplings.
+For the action (\ref{BDG}) and for the link action $N_0$ there are results on parts of the sum. Loomis and Carlip \cite{LC} treated the orders with two layers. Mathur, Singh and Surya \cite{MSS} treated the typical three-layer orders and other layered orders with the link action. Carlip, Carlip and Surya \cite{CCS1,CCS2} showed that for typical layered orders the full action reduces to the link action to leading order; see also the review \cite{Car}. These papers find, to leading order, that typical layered orders are strongly suppressed in a range of larger couplings.
+
+\medskip\noindent\textbf{Preprints on classes of layered orders.} Four preprints on Zenodo, all older than the first version of this paper, study exact sums over classes of layered orders in place of leading-order estimates. None of them treats the sum over all orders. We found them on 23 December 2026, after version 1.0 of this paper was public. We compared the statements and did not check the proofs.
+
+S.~Kaneko \cite{Kan} (7 October 2026) finds a class of three-layer orders, with $e^{(\ln2/8)n^2+O(n\ln n)}$ members, whose sum with the link action is $e^{0.049n^2+O(n\ln n)}$ at the phase $2.6$ per link, where the leading-order estimates predict suppression.
+
+An anonymous preprint \cite{An} (2 December 2026) treats the two-layer orders. If each isomorphism class is counted once, the sum is $e^{(\ln2/8)n^2+O(n\ln n)}$ at the phase $\pi$ per link, and in the window of couplings of \cite{LC} it is exponentially large in $n^2$ for infinitely many $n$ on a set of couplings of positive measure. The sum over labelled two-layer orders is there neither exponentially large nor exponentially small in $n^2$, except on a set of couplings of dimension zero. So neither sum follows the leading-order estimate.
+
+D.~Rozhkov \cite{Roz} (6 December 2026) studies three-layer orders with $m$, $2m$ and $m$ elements in the layers and the full action in $d=4$. At every fixed phase per link outside $2\pi\ZZ$ the sum divided by the number of orders tends to zero; at the phase $\pi$ the sum itself grows at least exponentially along two sequences of sizes.
+
+D.~V.~Vi \cite{Vi} (14 December 2026) takes three fixed layers with $\frac n4$, $\frac n2$, $\frac n4$ elements and the full action in $d=4$. For each phase per link in $(\frac{2\pi}3,\frac{4\pi}3)$ the sum is at most $e^{-cn^2}$ times the number of configurations.
+
 On the smeared action, \cite[last section]{CCS2} contains a remark of three sentences: for typical layered orders the pairs that are not links ``still do not contribute significantly to the nonlocal action, which therefore again reduces to the link action''. There is no bound on the errors there and no statement on a sum. The paper \cite{DLL} is about the mean of the action over sprinklings, not about the sum over causal sets.
+For three fixed layers and the smeared action in $d=4$ with a fixed smearing length, \cite[Theorem~6]{Vi} shows that certain rectangular blocks of the sum have no bound that is uniform in the size of the block. The author notes that this excludes one method and is not a statement on the whole sum. Theorem~\ref{fixed}(a) bounds the whole sum over all orders, divided by their number.
 
 On the sum over \emph{all} orders there are three earlier papers of the author. Two of them are used here. In \cite{P} it is proved that for actions with constant coefficients from some interval size on, in particular for (\ref{BDG}), the sum is at most $2^{-cn^2}$ times the number of orders, if the phase per link is not a multiple of $2\pi$. In \cite{N} it is proved that close to the multiples of $2\pi$ the sum is equal to an explicit sum over three-layer orders, up to an exponentially small relative error. Both papers say that they do not cover the smeared action. The third paper \cite{L} is not used here. It gives lower bounds, and it treats the smeared action too: for $d=4$, fixed $\eps\le\frac18$, fixed $\varphi>0$ and $0<\eta<\frac14$ the sum is, for every large $n$, at least $2^{(1/4-\eta)n^2}$ for all phases per link in $[-\varphi,\varphi]$ outside a set of relative measure at most $0.284\,\varphi/\eta+o(1)$. This set may depend on $n$, so no single coupling is decided there. There is no contradiction to Theorem~\ref{fixed}(a), because the constant $c$ there is much smaller than $\eta$ whenever this bound on the measure is less than $1$. Apart from \cite{L} we know of no earlier result on the sum over all orders with the smeared action, and of none on smearing that grows with $n$ in such a sum or on the exceptional couplings of the smeared action. We searched for such results in December 2026 and looked for them in \cite{LC,CCS1,CCS2,Car,Sur,DLL}. If a reader knows one, we will cite it.
 
@@ -417,5 +429,9 @@ Artificial intelligence was used for assistance in this work: in finding and wri
 \bibitem{ST} D.~Saxton, A.~Thomason, Hypergraph containers, Invent.\ Math.\ 201 (2015) 925--992, arXiv:1204.6595.
 \bibitem{Sor} R.~D.~Sorkin, Does locality fail at intermediate length-scales?, arXiv:gr-qc/0703099.
 \bibitem{Sur} S.~Surya, Evidence for the continuum in 2D causal set quantum gravity, Class.\ Quantum Grav.\ 29 (2012) 132001, arXiv:1110.6244 (there with the title: Evidence for a phase transition in 2D causal set quantum gravity).
+\bibitem{Kan} S.~Kaneko, Incomplete phase cancellation in the causal set path sum over layered orders, preprint, Zenodo, 7 October 2026, doi:10.5281/zenodo.23128024.
+\bibitem{An} Anonymous, Exact two-level causal-set path sums and the leading-entropy suppression estimate, preprint, Zenodo, 2 December 2026, doi:10.5281/zenodo.24751936.
+\bibitem{Roz} D.~Rozhkov, Coherence and nonvanishing of three-layer causal-set path sums with the local four-dimensional BDG action, preprint, Zenodo, 6 December 2026, doi:10.5281/zenodo.24890587.
+\bibitem{Vi} D.~V.~Vi, The Kleitman--Rothschild causal face complex, non-Gaussian BDG interference preservation, and four analytical no-go theorems closing static uniform-counting phase sums, preprint, Zenodo, 14 December 2026, doi:10.5281/zenodo.25191827.
 \end{thebibliography}
 \end{document}

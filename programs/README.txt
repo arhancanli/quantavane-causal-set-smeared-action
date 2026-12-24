@@ -1,4 +1,4 @@
-Programs for "The path sum over all causal sets with the smeared action" (Arhan Canli, Quantavane), version 1.0
+Programs for "The path sum over all causal sets with the smeared action" (Arhan Canli, Quantavane), version 1.2
 
 Python 3.9 or newer, no further packages. Run everything inside this folder. Each program needs one or two seconds on one core of a laptop.
 Each program stops with an error if a check fails; otherwise its last line is RESULT ALL CHECKS PASSED.
